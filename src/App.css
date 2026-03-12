@@ -1,0 +1,53 @@
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Rubik+Lines&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Google Sans", sans-serif;
+}
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 20px;
+}
+.button {
+  height: 36px;
+  background-color: #00a8ff;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.friend-list {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.friend {
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+}
+
+.add-friends {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.red {
+  color: #e84118;
+}
+.green {
+  color: #44bd32;
+}
