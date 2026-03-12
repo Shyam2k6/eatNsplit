@@ -27,16 +27,25 @@ function App() {
 export default App;
 
 function FriendList({ friends }) {
+  const [curSelected, setCurSelected] = useState(null);
   return (
     <div className="friend-list">
       {friends.map((friend) => (
-        <Friend friend={friend} key={friend.name} />
+        <Friend
+          friend={friend}
+          key={friend.name}
+          curSelected={curSelected}
+          setCurSelected={setCurSelected}
+        />
       ))}
     </div>
   );
 }
 
-function Friend({ friend }) {
+function Friend({ friend, setCurSelected }) {
+  function handleCurSelected(friend) {
+    setCurSelected(friend);
+  }
   return (
     <div className="friend">
       <div>
@@ -48,7 +57,7 @@ function Friend({ friend }) {
           {friend.balance === 0 && `You and ${friend.name} are even`}
         </p>
       </div>
-      <Button>Select</Button>
+      <Button onClick={() => handleCurSelected(friend)}>Select</Button>
     </div>
   );
 }
