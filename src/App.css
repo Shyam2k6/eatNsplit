@@ -23,21 +23,31 @@
 }
 .friend-list {
   width: 300px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  background-color: antiquewhite;
+  border-radius: 6px;
 }
 .friend {
   display: flex;
+  padding: 12px;
   gap: 24px;
+  border-radius: 6px;
   justify-content: space-between;
+}
+.friend:hover {
+  background-color: #f5f6fa;
 }
 
 .add-friends {
   width: 300px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
+  background-color: antiquewhite;
   gap: 10px;
+  border-radius: 6px;
 }
 .input {
   display: flex;

@@ -10,6 +10,7 @@ const initialFriends = [
 function App() {
   const [show, setShow] = useState(false);
   const [friends, setFriends] = useState(initialFriends);
+  const [curSelected, setCurSelected] = useState(null);
 
   function handleAddFriend() {
     setShow((show) => !show);
@@ -17,8 +18,12 @@ function App() {
 
   return (
     <div className="app">
-      <FriendList friends={friends} />
-      <AddFriend show={show} setFriends={setFriends} />
+      <FriendList
+        friends={friends}
+        curSelected={curSelected}
+        setCurSelected={setCurSelected}
+      />
+      <AddFriend show={show} setFriends={setFriends} setShow={setShow} />
       <Button onClick={handleAddFriend}>{show ? "Close" : "Add friend"}</Button>
     </div>
   );
@@ -26,8 +31,7 @@ function App() {
 
 export default App;
 
-function FriendList({ friends }) {
-  const [curSelected, setCurSelected] = useState(null);
+function FriendList({ friends, curSelected, setCurSelected }) {
   return (
     <div className="friend-list">
       {friends.map((friend) => (
@@ -45,12 +49,17 @@ function FriendList({ friends }) {
 function Friend({ friend, setCurSelected }) {
   function handleCurSelected(friend) {
     setCurSelected(friend);
+    console.log(friend);
   }
   return (
     <div className="friend">
       <div>
         <h3>{friend.name}</h3>
-        <p className={friend.balance > 0 ? "green" : "red"}>
+        <p
+          className={
+            friend.balance > 0 ? "green" : friend.balance < 0 ? "red" : " "
+          }
+        >
           {friend.balance > 0 && `${friend.name} owes you ${friend.balance}$`}
           {friend.balance < 0 &&
             `You owe ${friend.name} ${Math.abs(friend.balance)}$ `}
@@ -62,7 +71,7 @@ function Friend({ friend, setCurSelected }) {
   );
 }
 
-function AddFriend({ show, setFriends }) {
+function AddFriend({ show, setFriends, setShow }) {
   const [addFriend, setAddFriend] = useState("");
   const newFriend = { name: addFriend, balance: 0 };
 
@@ -70,6 +79,7 @@ function AddFriend({ show, setFriends }) {
     if (!addFriend) return;
     setFriends((friends) => [...friends, newFriend]);
     setAddFriend("");
+    setShow(false);
   }
 
   return (
@@ -77,10 +87,15 @@ function AddFriend({ show, setFriends }) {
       {show && (
         <div className="add-friends">
           <div className="input">
-            <label htmlFor="">Friend name </label>
+            <label htmlFor="text">Friend name </label>
             <input
               type="text"
-              style={{ padding: "6px" }}
+              id="text"
+              style={{
+                padding: "6px",
+                borderRadius: "6px",
+                border: "1px solid #000",
+              }}
               placeholder="Add friend"
               value={addFriend}
               onChange={(e) => setAddFriend(e.target.value)}
