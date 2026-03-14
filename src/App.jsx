@@ -122,9 +122,9 @@ function AddFriend({ show, setFriends, setShow }) {
     <>
       {show && (
         <form className="add-friends" onSubmit={handleFriendsList}>
-          <h3>Add Friend</h3>
+          <h3>Add friend to split bill</h3>
           <div className="input">
-            <label htmlFor="text">Friend</label>
+            <label htmlFor="text">Friend Name</label>
             <input
               type="text"
               id="text"
