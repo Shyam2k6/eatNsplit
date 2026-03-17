@@ -28,7 +28,6 @@ function App() {
 
   function handleCurSelected(friend) {
     setCurSelected((selected) => (friend.id === selected?.id ? null : friend));
-    console.log(friend);
   }
 
   return (
